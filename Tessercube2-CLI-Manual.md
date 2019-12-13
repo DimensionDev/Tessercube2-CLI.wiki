@@ -35,12 +35,12 @@ tc2 keygen
 tc2 keygen-expert
 tc2 key-backup
 tc2 profile '{ROOT_KEY_HINT}'
-  // Generate a profile payload which includes necessary agent keys
+    // Generate a profile payload which includes necessary agent keys
 tc2 edit-key
 tc2 list-contacts
 tc2 import
-  // Using stdin as Root Key public key payload
-tc2 import '{STRING}'
+    // Using stdin as Root Key public key payload
+tc2 import -s '{STRING}'
 tc2 import -f '{FILE_PATH}'
 tc2 set-nickname --for '{ROOT_KEY_HINT}'
 ```
@@ -49,7 +49,7 @@ tc2 set-nickname --for '{ROOT_KEY_HINT}'
 
 ```
 tc2 create-agent --as 'Alice'
-  // Interactive procedure
+    // Interactive procedure
 tc2 auth-agent --as 'Alice' --for '{PUBLIC_KEY_PAYLOAD}'
 ```
 
@@ -57,8 +57,8 @@ tc2 auth-agent --as 'Alice' --for '{PUBLIC_KEY_PAYLOAD}'
 
 ```
 tc2 login
-  // Interactive instance key authorization
-  // Using stdin as login request payload
+    // Interactive instance key authorization
+    // Using stdin as login request payload
 tc2 login --as 'Alice' --for '{PUBLIC_KEY_PAYLOAD}' --usage '{USAGE_01}' --usage '{USAGE_02}'
 ```
 
@@ -68,11 +68,11 @@ tc2 login --as 'Alice' --for '{PUBLIC_KEY_PAYLOAD}' --usage '{USAGE_01}' --usage
 
 ```
 tc2 encrypt -r '{ROOT_KEY_HINT_01}' -r '{ROOT_KEY_HINT_02}'
-  // Using stdin as raw message
+    // Using stdin as raw message
 tc2 encrypt -s '{MESSAGE_CONTENT}' -r '{ROOT_KEY_HINT_01}' -r '{ROOT_KEY_HINT_02}'
 tc2 encrypt -f '{FILE_PATH}' -r '{ROOT_KEY_HINT_01}' -r '{ROOT_KEY_HINT_02}'
 tc2 encrypt -s '{MESSAGE_CONTENT}' -r '{ROOT_KEY_HINT_01}' -r '{ROOT_KEY_HINT_02}' --as '{ROOT_KEY_HINT_ME}'
-  // Attach signature
+    // Attach signature
 ```
 
 Note: Here `tc2 encrypt` can be invoked as `tc2 e` as well.
@@ -81,7 +81,8 @@ Note: Here `tc2 encrypt` can be invoked as `tc2 e` as well.
 
 ```
 tc2 sign -s '{MESSAGE_CONTENT}' --as '{ROOT_KEY_HINT_ME}'
-tc2 sign -s '{MESSAGE_CONTENT}' --as '{ROOT_KEY_HINT_ME}' --clear 
+tc2 sign -s '{MESSAGE_CONTENT}' --as '{ROOT_KEY_HINT_ME}' --clear
+    // Similar to `gpg --clear-sign`
 ```
 
 ## Interpretation
@@ -90,7 +91,7 @@ tc2 sign -s '{MESSAGE_CONTENT}' --as '{ROOT_KEY_HINT_ME}' --clear
 tc interpret -s '{MESSAGE_PAYLOAD}'
 tc interpret -f '{FILE_PATH}'
 tc interpret
-  // Using stdin as message payload
+    // Using stdin as message payload
 ```
 
 Note: Here `tc2 interpret` can be invoked as `tc2 i` as well.
