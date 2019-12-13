@@ -1,0 +1,3 @@
+Welcome to the Tessercube2-CLI wiki!
+
+[[Tessercube2-CLI User Manual]]
